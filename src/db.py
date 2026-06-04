@@ -121,9 +121,15 @@ TABLE_USER_COL: dict[str, str] = {
 }
 
 
-def get_client() -> Client:
-    url = os.environ.get("SUPABASE_URL", "")
-    key = os.environ.get("SUPABASE_SERVICE_KEY", "")
+def get_client(url: str = None, key: str = None) -> Client:
+    """
+    Create Supabase client with provided credentials or from environment variables.
+    """
+    if url is None:
+        url = os.environ.get("SUPABASE_URL", "")
+    if key is None:
+        key = os.environ.get("SUPABASE_SERVICE_KEY", "")
+    
     if not url or not key:
         raise EnvironmentError(
             "SUPABASE_URL and SUPABASE_SERVICE_KEY must be set in your .env file"

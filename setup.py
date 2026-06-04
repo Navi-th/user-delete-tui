@@ -8,7 +8,7 @@ with open("requirements.txt", "r", encoding="utf-8") as fh:
 
 setup(
     name="supabase-user-delete-tui",
-    version="0.1.0",
+    version="0.2.0",
     author="Navi-th",
     author_email="navi@example.com",
     description="A terminal UI for deleting user data from Supabase",

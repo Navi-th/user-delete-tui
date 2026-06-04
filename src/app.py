@@ -13,7 +13,7 @@ from textual.containers import Horizontal, Vertical
 
 from src import db as database
 from src import audit
-from src.modals import ConfirmScreen, SelectModeScreen
+from src.modals import ConfirmScreen, SelectModeScreen, ConnectionScreen
 
 
 class DeleteTUI(App):
@@ -353,11 +353,25 @@ class DeleteTUI(App):
     # ── mount ────────────────────────────────────────────────────
     def on_mount(self) -> None:
         self._log("[dim]⟨ SYSTEM READY ⟩ Initialize connection and input target credentials...[/dim]")
+        # Show connection screen first
+        self.push_screen(ConnectionScreen(), self._on_credentials_provided)
+
+    def _on_credentials_provided(self, credentials: dict | None) -> None:
+        """Callback when user provides Supabase credentials."""
+        if credentials is None:
+            self._log("[#ff0000]✗ CONNECTION ABORTED ⟩ No credentials provided[/]")
+            return
+        
         try:
-            self._client = database.get_client()
+            self._client = database.get_client(
+                url=credentials["url"],
+                key=credentials["key"]
+            )
             self._log("[#00ff41]✓ UPLINK ESTABLISHED ⟩ Neural bridge to Supabase active[/]")
-        except EnvironmentError as e:
+            self._log(f"[dim]⟩ Connected to: {credentials['url']}[/dim]")
+        except Exception as e:
             self._log(f"[#ff0000]✗ CONNECTION FAILED ⟩ {e}[/]")
+            self._log("[dim]⟩ Press Ctrl+C to exit, then check credentials and try again[/dim]")
 
     # ── helpers ──────────────────────────────────────────────────
     def _log(self, msg: str) -> None:
