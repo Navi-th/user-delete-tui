@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supabase-user-delete-tui"
+version = "0.1.0"
+description = "A terminal UI for deleting user data from Supabase"
+readme = "README.md"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: User Interfaces",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "textual==0.59.0",
+    "supabase==2.12.0",
+    "python-dotenv==1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/supabase-user-delete-tui"
+Repository = "https://github.com/yourusername/supabase-user-delete-tui"
+Issues = "https://github.com/yourusername/supabase-user-delete-tui/issues"
+
+[project.scripts]
+supabase-user-delete = "src.app:main"
+
+[tool.setuptools]
+packages = ["src", "src.*"]
