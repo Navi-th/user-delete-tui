@@ -19,8 +19,8 @@ pip install supabase-user-delete-tui
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/supabase-user-delete-tui.git
-cd supabase-user-delete-tui
+git clone https://github.com/Navi-th/user-delete-tui.git
+cd user-delete-tui
 
 # Install in development mode
 pip install -e .

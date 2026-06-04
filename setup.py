@@ -9,12 +9,12 @@ with open("requirements.txt", "r", encoding="utf-8") as fh:
 setup(
     name="supabase-user-delete-tui",
     version="0.1.0",
-    author="Your Name",
-    author_email="your.email@example.com",
+    author="Navi-th",
+    author_email="navi@example.com",
     description="A terminal UI for deleting user data from Supabase",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/supabase-user-delete-tui",
+    url="https://github.com/Navi-th/user-delete-tui",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 3 - Alpha",
