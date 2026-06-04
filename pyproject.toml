@@ -39,5 +39,6 @@ Issues = "https://github.com/Navi-th/user-delete-tui/issues"
 [project.scripts]
 supabase-user-delete = "src.app:main"
 
-[tool.setuptools]
-packages = ["src", "src.*"]
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
